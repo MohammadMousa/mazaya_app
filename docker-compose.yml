@@ -1,0 +1,11 @@
+# Web preview of the app. Build first: ./build.sh
+services:
+  app-web:
+    image: nginx:alpine
+    container_name: mazaya-app-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7002:80"
+    volumes:
+      - ./build/web:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
